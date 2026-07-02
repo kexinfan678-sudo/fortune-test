@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>今日运势测试</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f2ff;
+      color: #333;
+      padding: 30px;
+      max-width: 700px;
+      margin: auto;
+    }
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    h1 {
+      text-align: center;
+    }
+    .question {
+      margin: 20px 0;
+    }
+    button {
+      background: #7c4dff;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+    }
+    #result {
+      margin-top: 25px;
+      font-size: 18px;
+      line-height: 1.8;
+      background: #f2ebff;
+      padding: 20px;
+      border-radius: 12px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>今日运势测试</h1>
+    <p>凭第一感觉选择答案，看看你今天的能量状态。娱乐测试，仅供参考。</p>
+
+    <div class="question">
+      <p>1. 今天醒来后你的第一感觉是？</p>
+      <label><input type="radio" name="q1" value="1"> 有点累</label><br>
+      <label><input type="radio" name="q1" value="2"> 还可以</label><br>
+      <label><input type="radio" name="q1" value="3"> 状态不错</label>
+    </div>
+
+    <div class="question">
+      <p>2. 你最近最在意的是？</p>
+      <label><input type="radio" name="q2" value="1"> 感情</label><br>
+      <label><input type="radio" name="q2" value="2"> 金钱</label><br>
+      <label><input type="radio" name="q2" value="3"> 未来方向</label>
+    </div>
+
+    <div class="question">
+      <p>3. 看到一件喜欢的东西，你会？</p>
+      <label><input type="radio" name="q3" value="1"> 犹豫很久</label><br>
+      <label><input type="radio" name="q3" value="2"> 看情况</label><br>
+      <label><input type="radio" name="q3" value="3"> 喜欢就买</label>
+    </div>
+
+    <button onclick="showResult()">查看我的运势</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function showResult() {
+      let total = 0;
+      for (let i = 1; i <= 3; i++) {
+        const answer = document.querySelector('input[name="q' + i + '"]:checked');
+        if (!answer) {
+          alert("还有题目没选哦");
+          return;
+        }
+        total += Number(answer.value);
+      }
+
+      let text = "";
+      if (total <= 4) {
+        text = "你今天的能量偏低，适合休息、整理情绪，不要逼自己做太多决定。今天的关键词是：稳定。";
+      } else if (total <= 7) {
+        text = "你今天的状态比较平衡，适合处理日常事务，也适合做一点小尝试。今天的关键词是：推进。";
+      } else {
+        text = "你今天的能量很强，适合主动争取机会、表达想法、开启新计划。今天的关键词是：行动。";
+      }
+
+      document.getElementById("result").style.display = "block";
+      document.getElementById("result").innerHTML = "<strong>测试结果：</strong><br>" + text + "<br><br>完整版详细运势分析可私信获取。";
+    }
+  </script>
+</body>
+</html>
